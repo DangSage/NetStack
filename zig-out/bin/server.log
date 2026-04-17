@@ -1,0 +1,210 @@
+
+=== Session started: 2026-03-28 16:26:12 ===
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/main.c:365 =================================
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/main.c:366    NetStack Server Starting...
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/main.c:367 =================================
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/main.c:368 Port: 25565, Config: server_config.lua, Log: server.log
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/main.c:369 Log level: INFO
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/world.c:136 [WORLD] Generated random seed: 1703389445
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/world.c:143 [WORLD] Saved seed to file: 1703389445
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/worldgenerator.c:220 [WORLDGEN] Initialized Perlin noise terrain generation (seed: 1703389445)
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/world.c:152 [WORLD] Creating starting chunk at (0,1,0) with terrain generation
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/world.c:162 [WORLD] Starting chunk terrain verification: 3270/4096 blocks are solid
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/world.c:168 [WORLD] Also generating chunk above at (0,2,0) for surface
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/world.c:177 [WORLD] Above chunk terrain verification: 3989/4096 blocks are solid
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/world.c:67 [WORLD] Column search at chunk (0,1,0) local (8,8) found highest world Y=47
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/world.c:182 [WORLD] Spawn column highest solid block at world Y=47 (chunk Y=1, local 8,8)
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/world.c:184 [WORLD] Starting chunks created successfully
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/commands.c:32 [COMMANDS] Command system initialized
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/main.c:406 Server initialized and ready.
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/server.c:40 [SERVER] Initializing ENet server...
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/server.c:65 [SERVER] Attempting to bind to port 25565...
+
+2026-03-28 16:26:12 [INFO] /home/khai/src/NetStack/src/server/server.c:81 [SERVER] ENet server listening on port 25565 (max 64 clients)
+
+2026-03-28 16:26:14 [INFO] /home/khai/src/NetStack/src/server/server.c:98 New ENet connection from 0:4294901760
+2026-03-28 16:26:14 [INFO] /home/khai/src/NetStack/src/server/packet.c:148 Sudo connected. Protocol version: 1
+
+2026-03-28 16:26:14 [INFO] /home/khai/src/NetStack/src/server/packet.c:151 [PACKET] Identification processed, sending MapInit
+
+2026-03-28 16:26:14 [INFO] /home/khai/src/NetStack/src/server/world.c:317 [WORLD] Sent LoadChunk packet for starting chunk to player Sudo
+
+2026-03-28 16:26:14 [INFO] /home/khai/src/NetStack/src/server/world.c:67 [WORLD] Column search at chunk (0,1,0) local (8,8) found highest world Y=31
+2026-03-28 16:26:14 [INFO] /home/khai/src/NetStack/src/server/world.c:332 [WORLD] Adjusted spawn height for player Sudo: worldY=31, spawning at y=33
+
+2026-03-28 16:27:24 [INFO] /home/khai/src/NetStack/src/server/server.c:113 [SERVER] Client disconnected (normal disconnect)
+
+2026-03-28 16:27:24 [INFO] /home/khai/src/NetStack/src/server/networkhandler.c:55 Sudo disconnected.
+
+2026-03-28 16:46:16 [INFO] /home/khai/src/NetStack/src/server/main.c:40 
+Received shutdown signal...
+
+2026-03-28 16:46:16 [INFO] /home/khai/src/NetStack/src/server/main.c:422 
+Shutting down...
+=== Session stopped: 2026-03-28 16:46:16 ===
+
+
+=== Session started: 2026-03-28 16:46:17 ===
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/main.c:365 =================================
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/main.c:366    NetStack Server Starting...
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/main.c:367 =================================
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/main.c:368 Port: 25565, Config: server_config.lua, Log: server.log
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/main.c:369 Log level: INFO
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/world.c:136 [WORLD] Generated random seed: 1373715474
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/world.c:143 [WORLD] Saved seed to file: 1373715474
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/worldgenerator.c:220 [WORLDGEN] Initialized Perlin noise terrain generation (seed: 1373715474)
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/world.c:152 [WORLD] Creating starting chunk at (0,1,0) with terrain generation
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/world.c:162 [WORLD] Starting chunk terrain verification: 4096/4096 blocks are solid
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/world.c:168 [WORLD] Also generating chunk above at (0,2,0) for surface
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/world.c:177 [WORLD] Above chunk terrain verification: 4096/4096 blocks are solid
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/world.c:67 [WORLD] Column search at chunk (0,1,0) local (8,8) found highest world Y=47
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/world.c:182 [WORLD] Spawn column highest solid block at world Y=47 (chunk Y=1, local 8,8)
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/world.c:184 [WORLD] Starting chunks created successfully
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/commands.c:32 [COMMANDS] Command system initialized
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/main.c:406 Server initialized and ready.
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/server.c:40 [SERVER] Initializing ENet server...
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/server.c:65 [SERVER] Attempting to bind to port 25565...
+
+2026-03-28 16:46:17 [INFO] /home/khai/src/NetStack/src/server/server.c:81 [SERVER] ENet server listening on port 25565 (max 64 clients)
+
+2026-03-28 16:46:20 [INFO] /home/khai/src/NetStack/src/server/server.c:98 New ENet connection from 0:4294901760
+2026-03-28 16:46:20 [INFO] /home/khai/src/NetStack/src/server/packet.c:148 Sudo connected. Protocol version: 1
+
+2026-03-28 16:46:20 [INFO] /home/khai/src/NetStack/src/server/packet.c:151 [PACKET] Identification processed, sending MapInit
+
+2026-03-28 16:46:20 [INFO] /home/khai/src/NetStack/src/server/world.c:317 [WORLD] Sent LoadChunk packet for starting chunk to player Sudo
+
+2026-03-28 16:46:20 [INFO] /home/khai/src/NetStack/src/server/world.c:67 [WORLD] Column search at chunk (0,1,0) local (8,8) found highest world Y=31
+2026-03-28 16:46:20 [INFO] /home/khai/src/NetStack/src/server/world.c:332 [WORLD] Adjusted spawn height for player Sudo: worldY=31, spawning at y=33
+
+2026-03-28 16:46:39 [INFO] /home/khai/src/NetStack/src/server/server.c:113 [SERVER] Client disconnected (normal disconnect)
+
+2026-03-28 16:46:39 [INFO] /home/khai/src/NetStack/src/server/networkhandler.c:55 Sudo disconnected.
+
+2026-03-28 17:19:15 [INFO] /home/khai/src/NetStack/src/server/main.c:40 
+Received shutdown signal...
+
+2026-03-28 17:19:15 [INFO] /home/khai/src/NetStack/src/server/main.c:422 
+Shutting down...
+=== Session stopped: 2026-03-28 17:19:15 ===
+
+
+=== Session started: 2026-03-28 17:19:16 ===
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/main.c:365 =================================
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/main.c:366    NetStack Server Starting...
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/main.c:367 =================================
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/main.c:368 Port: 25565, Config: server_config.lua, Log: server.log
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/main.c:369 Log level: INFO
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/world.c:136 [WORLD] Generated random seed: 2145047423
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/world.c:143 [WORLD] Saved seed to file: 2145047423
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/worldgenerator.c:220 [WORLDGEN] Initialized Perlin noise terrain generation (seed: 2145047423)
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/world.c:152 [WORLD] Creating starting chunk at (0,1,0) with terrain generation
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/world.c:162 [WORLD] Starting chunk terrain verification: 4092/4096 blocks are solid
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/world.c:168 [WORLD] Also generating chunk above at (0,2,0) for surface
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/world.c:177 [WORLD] Above chunk terrain verification: 4095/4096 blocks are solid
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/world.c:67 [WORLD] Column search at chunk (0,1,0) local (8,8) found highest world Y=47
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/world.c:182 [WORLD] Spawn column highest solid block at world Y=47 (chunk Y=1, local 8,8)
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/world.c:184 [WORLD] Starting chunks created successfully
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/commands.c:32 [COMMANDS] Command system initialized
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/main.c:406 Server initialized and ready.
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/server.c:40 [SERVER] Initializing ENet server...
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/server.c:65 [SERVER] Attempting to bind to port 25565...
+
+2026-03-28 17:19:16 [INFO] /home/khai/src/NetStack/src/server/server.c:81 [SERVER] ENet server listening on port 25565 (max 64 clients)
+
+2026-03-28 17:19:17 [INFO] /home/khai/src/NetStack/src/server/server.c:98 New ENet connection from 0:4294901760
+2026-03-28 17:19:17 [INFO] /home/khai/src/NetStack/src/server/packet.c:148 Sudo connected. Protocol version: 1
+
+2026-03-28 17:19:17 [INFO] /home/khai/src/NetStack/src/server/packet.c:151 [PACKET] Identification processed, sending MapInit
+
+2026-03-28 17:19:17 [INFO] /home/khai/src/NetStack/src/server/world.c:317 [WORLD] Sent LoadChunk packet for starting chunk to player Sudo
+
+2026-03-28 17:19:17 [INFO] /home/khai/src/NetStack/src/server/world.c:67 [WORLD] Column search at chunk (0,1,0) local (8,8) found highest world Y=31
+2026-03-28 17:19:17 [INFO] /home/khai/src/NetStack/src/server/world.c:332 [WORLD] Adjusted spawn height for player Sudo: worldY=31, spawning at y=33
+
+2026-03-28 17:19:23 [INFO] /home/khai/src/NetStack/src/server/server.c:113 [SERVER] Client disconnected (normal disconnect)
+
+2026-03-28 17:19:23 [INFO] /home/khai/src/NetStack/src/server/networkhandler.c:55 Sudo disconnected.
+
+
+=== Session started: 2026-03-29 13:11:17 ===
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/main.c:365 =================================
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/main.c:366    NetStack Server Starting...
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/main.c:367 =================================
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/main.c:368 Port: 25565, Config: server_config.lua, Log: server.log
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/main.c:369 Log level: INFO
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/world.c:136 [WORLD] Generated random seed: 1154198286
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/world.c:143 [WORLD] Saved seed to file: 1154198286
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/worldgenerator.c:220 [WORLDGEN] Initialized Perlin noise terrain generation (seed: 1154198286)
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/world.c:152 [WORLD] Creating starting chunk at (0,1,0) with terrain generation
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/world.c:162 [WORLD] Starting chunk terrain verification: 3497/4096 blocks are solid
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/world.c:168 [WORLD] Also generating chunk above at (0,2,0) for surface
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/world.c:177 [WORLD] Above chunk terrain verification: 3475/4096 blocks are solid
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/world.c:67 [WORLD] Column search at chunk (0,1,0) local (8,8) found highest world Y=47
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/world.c:182 [WORLD] Spawn column highest solid block at world Y=47 (chunk Y=1, local 8,8)
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/world.c:184 [WORLD] Starting chunks created successfully
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/commands.c:32 [COMMANDS] Command system initialized
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/main.c:406 Server initialized and ready.
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/server.c:40 [SERVER] Initializing ENet server...
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/server.c:65 [SERVER] Attempting to bind to port 25565...
+
+2026-03-29 13:11:17 [INFO] /home/khai/src/NetStack/src/server/server.c:81 [SERVER] ENet server listening on port 25565 (max 64 clients)
+
+2026-03-29 13:11:19 [INFO] /home/khai/src/NetStack/src/server/server.c:98 New ENet connection from 0:0
+2026-03-29 13:11:19 [INFO] /home/khai/src/NetStack/src/server/packet.c:148 Player connected. Protocol version: 1
+
+2026-03-29 13:11:19 [INFO] /home/khai/src/NetStack/src/server/packet.c:151 [PACKET] Identification processed, sending MapInit
+
+2026-03-29 13:11:19 [INFO] /home/khai/src/NetStack/src/server/world.c:317 [WORLD] Sent LoadChunk packet for starting chunk to player Player
+
+2026-03-29 13:11:19 [INFO] /home/khai/src/NetStack/src/server/world.c:67 [WORLD] Column search at chunk (0,1,0) local (8,8) found highest world Y=27
+2026-03-29 13:11:19 [INFO] /home/khai/src/NetStack/src/server/world.c:332 [WORLD] Adjusted spawn height for player Player: worldY=27, spawning at y=29
+
+2026-03-29 13:13:38 [INFO] /home/khai/src/NetStack/src/server/server.c:113 [SERVER] Client disconnected (normal disconnect)
+
+2026-03-29 13:13:38 [INFO] /home/khai/src/NetStack/src/server/networkhandler.c:55 Player disconnected.
+

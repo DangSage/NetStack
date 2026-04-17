@@ -1,0 +1,44 @@
+# Build artifacts
+build/
+*.o
+*.d
+
+# Zig build artifacts
+zig-out/
+zig-cache/
+.zig-cache/
+
+# Binaries (keep bin directories for resources)
+client/bin/game
+client/bin/game.html
+client/bin/game.js
+client/bin/game.wasm
+client/bin/game.data
+server/bin/server
+
+# Libraries (downloaded/generated)
+libs/*.c
+libs/*.h
+libs/*.a
+
+# Web build
+*.html
+*.bat
+
+# Runtime data
+**/world/*.dat
+
+# Log files
+*.log
+debug.log
+
+# Test output files
+test_*.txt
+client_output.txt
+
+# Junk command files (sometimes created by accident)
+cat
+echo
+kill
+sleep
+1

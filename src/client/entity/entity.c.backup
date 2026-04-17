@@ -1,0 +1,239 @@
+/**
+ * Copyright (c) 2021-2022 Sirvoid
+ * 
+ * This software is released under the MIT License.
+ * https://opensource.org/licenses/MIT
+ */
+
+#include <stddef.h>
+#include <stdio.h>
+#include <math.h>
+#include <stdbool.h>
+#include <pthread.h>
+#include "raylib.h"
+#include "raymath.h"
+#include "rlgl.h"
+#include "entity.h"
+
+static void CreatePlaceholderMesh(Mesh *mesh) {
+    // Free existing allocations
+    if (mesh->vertices) MemFree(mesh->vertices);
+    if (mesh->texcoords) MemFree(mesh->texcoords);
+    if (mesh->normals) MemFree(mesh->normals);
+    if (mesh->colors) MemFree(mesh->colors);
+    // Generate cube mesh
+    Mesh cube = GenMeshCube(1.0f, 1.0f, 1.0f);
+    // Copy over mesh data (shallow copy)
+    *mesh = cube;
+    // Upload mesh (should set vaoId)
+    UploadMesh(mesh, false);
+    printf("[DEBUG] Created placeholder mesh: vaoId=%u, vertexCount=%d\n", mesh->vaoId, mesh->vertexCount);
+}
+
+void Entity_Draw(Entity *entity) {
+    EntityModel *model = &entity->model;
+    
+    // Debug logging for dummy players
+    if (entity->type == ENTITY_DUMMY_PLAYER) {
+        printf("[RENDER] Entity_Draw: dummy player entity, model=%p, parts=%p, amountParts=%d\n",
+               model, model->parts, model->amountParts);
+    }
+    
+    // Safety checks
+    if (model == NULL || model->parts == NULL || model->amountParts <= 0) {
+        printf("[RENDER] Entity_Draw: safety check failed (model=%p, parts=%p, amountParts=%d)\n",
+               model, model->parts, model->amountParts);
+        return;
+    }
+    
+    // Lazy material initialization (requires OpenGL context)
+    if (!model->materialInitialized) {
+        printf("[RENDER] Entity_Draw: Initializing material for entity type=%d\n", entity->type);
+        model->mat = LoadMaterialDefault();
+        
+        // Check if material is valid
+        if (model->mat.shader.id == 0) {
+            printf("[ERROR] Entity_Draw: LoadMaterialDefault failed - shader.id=0\n");
+            return;
+        }
+        
+        if (model->texture.id != 0 && model->texture.width > 0 && model->texture.height > 0) {
+            SetMaterialTexture(&model->mat, MATERIAL_MAP_DIFFUSE, model->texture);
+            printf("[RENDER] Entity_Draw: Set texture id=%u (%dx%d) (mat.shader.id=%u)\n", 
+                   model->texture.id, model->texture.width, model->texture.height,
+                   model->mat.shader.id);
+        } else {
+            if (model->texture.id == 0) {
+                printf("[RENDER] Entity_Draw: Warning: texture id is 0, using default material\n");
+            } else {
+                printf("[RENDER] Entity_Draw: Warning: texture has invalid dimensions (%dx%d), using default material\n",
+                       model->texture.width, model->texture.height);
+            }
+        }
+        model->materialInitialized = true;
+    }
+    
+    for (int i = 0; i < model->amountParts; i++) {
+        
+        EntityModelPart *part = &model->parts[i];
+        if (part == NULL) continue;
+
+        // Determine rotation for this part
+        Vector3 partRotation = entity->rotation;
+
+        // If this is the head, use separate head rotation
+        if (part->type == PartType_Head) {
+            partRotation = entity->headRotation;
+        }
+
+        Matrix drawMatrix = (Matrix) {1,0,0,0,
+                                      0,1,0,0,
+                                      0,0,1,0,
+                                      0,0,0,1};
+
+        drawMatrix = MatrixMultiply(drawMatrix, MatrixRotateXYZ(partRotation));
+
+        drawMatrix.m12 += part->position.x / 16;
+        drawMatrix.m13 += part->position.y / 16;
+        drawMatrix.m14 += part->position.z / 16;
+
+        drawMatrix = MatrixMultiply(drawMatrix, MatrixRotateXYZ(entity->rotation));
+
+        drawMatrix.m12 += entity->position.x;
+        drawMatrix.m13 += entity->position.y;
+        drawMatrix.m14 += entity->position.z;
+
+        // Validate matrix (check for NaN/inf)
+        bool matrixValid = true;
+        float *matrixData = (float*)&drawMatrix;
+        for (int j = 0; j < 16; j++) {
+            float val = matrixData[j];
+            if (isnan(val) || isinf(val)) {
+                printf("[ERROR] Entity_Draw: Invalid matrix element [%d] = %f\n", j, val);
+                matrixValid = false;
+            }
+        }
+        if (!matrixValid) {
+            continue;
+        }
+
+        // Safety check mesh data
+        if (part->mesh.vertexCount == 0 || part->mesh.vertices == NULL) {
+            printf("[RENDER] Entity_Draw: Invalid mesh data for part %d (vertexCount=%d, vertices=%p)\n", 
+                   i, part->mesh.vertexCount, part->mesh.vertices);
+            continue;
+        }
+        
+        // Lazy upload mesh to GPU if not already uploaded (OpenGL context required)
+        if (part->mesh.vaoId == 0) {
+            static void* attemptedMeshes[256] = {0};
+            static bool placeholderCreated[256] = {false};
+            static int attemptCount = 0;
+            
+            // Find or create mesh index
+            int meshIndex = -1;
+            for (int j = 0; j < attemptCount; j++) {
+                if (attemptedMeshes[j] == &part->mesh) {
+                    meshIndex = j;
+                    break;
+                }
+            }
+            
+            if (meshIndex == -1) {
+                // First attempt for this mesh
+                if (attemptCount >= 256) {
+                    continue; // No slots left
+                }
+                meshIndex = attemptCount;
+                attemptedMeshes[attemptCount++] = &part->mesh;
+                
+                // Print debug info with thread ID
+                unsigned int vboIdVal = (part->mesh.vboId != NULL) ? *part->mesh.vboId : 0;
+                printf("[RENDER] Entity_Draw: Uploading mesh for part %d (vaoId=0, vertexCount=%d, mesh=%p, *vboId=%u, thread=%lu)\n", 
+                       i, part->mesh.vertexCount, &part->mesh, vboIdVal, (unsigned long)pthread_self());
+                
+                // Try to upload the mesh
+                UploadMesh(&part->mesh, true);
+                
+                // Update vboIdVal after upload
+                vboIdVal = (part->mesh.vboId != NULL) ? *part->mesh.vboId : 0;
+                printf("[RENDER] Entity_Draw: After UploadMesh: vaoId=%u, *vboId=%u\n", part->mesh.vaoId, vboIdVal);
+                
+                if (part->mesh.vaoId == 0) {
+                    printf("[ERROR] Entity_Draw: UploadMesh failed for part %d (vaoId still 0), trying GenMeshCube fallback\n", i);
+                    
+                    // Create a simple cube mesh as fallback
+                    Mesh cubeMesh = GenMeshCube(1.0f, 1.0f, 1.0f);
+                    if (cubeMesh.vaoId != 0) {
+                        printf("[RENDER] Entity_Draw: GenMeshCube created VAO %u, using as fallback\n", cubeMesh.vaoId);
+                        
+                        // Free original CPU data if exists
+                        if (part->mesh.vertices) MemFree(part->mesh.vertices);
+                        if (part->mesh.texcoords) MemFree(part->mesh.texcoords);
+                        if (part->mesh.normals) MemFree(part->mesh.normals);
+                        if (part->mesh.colors) MemFree(part->mesh.colors);
+                        
+                        // Copy cube mesh data to our part's mesh
+                        part->mesh.vertexCount = cubeMesh.vertexCount;
+                        part->mesh.triangleCount = cubeMesh.triangleCount;
+                        part->mesh.vaoId = cubeMesh.vaoId;
+                        part->mesh.vertices = cubeMesh.vertices;
+                        part->mesh.texcoords = cubeMesh.texcoords;
+                        part->mesh.normals = cubeMesh.normals;
+                        part->mesh.colors = cubeMesh.colors;
+                        
+                        // Handle vboId
+                        if (part->mesh.vboId != NULL) MemFree(part->mesh.vboId);
+                        part->mesh.vboId = cubeMesh.vboId;
+                        
+                        placeholderCreated[meshIndex] = true;
+                        // Don't continue - let validation pass
+                    } else {
+                        printf("[ERROR] Entity_Draw: GenMeshCube also failed (vaoId=0)\n");
+                        continue;
+                    }
+                }
+            } else {
+                // Already attempted this mesh
+                if (!placeholderCreated[meshIndex]) {
+                    // Upload failed, skip to avoid warning spam
+                    continue;
+                }
+                // If placeholder was created, vaoId should be non-zero
+                if (part->mesh.vaoId == 0) {
+                    continue;
+                }
+            }
+        }
+        
+        // Final validation before DrawMesh
+        if (part->mesh.vaoId == 0) {
+            printf("[ERROR] Entity_Draw: Mesh not uploaded for part %d (vaoId=0)\n", i);
+            continue;
+        }
+        
+        if (model->mat.shader.id == 0) {
+            printf("[ERROR] Entity_Draw: Invalid material shader.id=0\n");
+            continue;
+        }
+        
+        // Debug: print mesh info for dummy players (first few frames)
+        if (entity->type == ENTITY_DUMMY_PLAYER) {
+            static int debugFrame = 0;
+            if (debugFrame++ < 10) {
+                printf("[DEBUG] DrawMesh: part=%d, vaoId=%u, vertexCount=%d, triangleCount=%d, shader.id=%u\n",
+                       i, part->mesh.vaoId, part->mesh.vertexCount, part->mesh.triangleCount,
+                       model->mat.shader.id);
+                fflush(stdout);
+            }
+        }
+        
+        DrawMesh(part->mesh, model->mat, drawMatrix);
+    }
+}
+
+void Entity_Remove(Entity *entity) {
+    if (entity->type == 0) return;
+    entity->type = 0;
+    EntityModel_Free(&entity->model);
+}

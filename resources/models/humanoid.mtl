@@ -1,0 +1,62 @@
+# Blender 3.6.19 MTL File: 'humanoid.blend'
+# www.blender.org
+
+newmtl arm_l
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 2
+map_Kd /home/khai/src/NetStack/resources/textures/humanoid.png
+map_d /home/khai/src/NetStack/resources/textures/humanoid.png
+
+newmtl arm_r
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 2
+map_Kd /home/khai/src/NetStack/resources/textures/humanoid.png
+map_d /home/khai/src/NetStack/resources/textures/humanoid.png
+
+newmtl head
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 2
+map_Kd /home/khai/src/NetStack/resources/textures/humanoid.png
+map_d /home/khai/src/NetStack/resources/textures/humanoid.png
+
+newmtl leg_l
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 2
+map_Kd /home/khai/src/NetStack/resources/textures/humanoid.png
+map_d /home/khai/src/NetStack/resources/textures/humanoid.png
+
+newmtl leg_r
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 2
+map_Kd /home/khai/src/NetStack/resources/textures/humanoid.png
+map_d /home/khai/src/NetStack/resources/textures/humanoid.png
+
+newmtl torso
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 2
+map_Kd /home/khai/src/NetStack/resources/textures/humanoid.png
+map_d /home/khai/src/NetStack/resources/textures/humanoid.png
